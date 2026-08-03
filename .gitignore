@@ -1,10 +1,28 @@
+# Virtual Environment
 venv/
+
+# Python Cache
 __pycache__/
 *.pyc
-db.sqlite3
+
+# Git
+.git/
+
+# Environment Variables
 .env
-.idea/
+
+# SQLite
+db.sqlite3
+
+# VS Code
 .vscode/
+
+# PyCharm
+.idea/
+
+# Logs
 *.log
-media/
-staticfiles/
+
+# OS Files
+.DS_Store
+Thumbs.db

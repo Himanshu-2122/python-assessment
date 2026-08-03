@@ -10,7 +10,9 @@ from orders.restaurant_data import (
     MENU_ITEMS,
     ORDERS,
     ORDER_ITEMS,
+    PAYMENTS,
 )
+from payments.models import Payment
 
 
 class Command(BaseCommand):
@@ -118,4 +120,32 @@ class Command(BaseCommand):
 
         self.stdout.write(
             self.style.SUCCESS("Database Seeded Successfully!")
+        )
+
+        self.stdout.write("Creating Payments...")
+
+        for payment in PAYMENTS:
+            order = Order.objects.get(
+                id=payment["order_id"]
+            )
+
+            Payment.objects.get_or_create(
+                id=payment["payment_id"],
+                defaults={
+                    "order": order,
+                    "payment_date": datetime.strptime(
+                        payment["payment_date"],
+                        "%Y-%m-%d",
+                    ).date(),
+                    "amount_due": payment["amount_due"],
+                    "tips": payment["tips"],
+                    "discount": payment["discount"],
+                    "total_paid": payment["total_paid"],
+                    "payment_type": payment["payment_type"],
+                    "payment_status": payment["payment_status"],
+                },
+            )
+
+        self.stdout.write(
+            self.style.SUCCESS("Payments Imported Successfully!")
         )
