@@ -10,7 +10,7 @@
 ## Installation
 
 ```bash
-git clone <repo>
+git clone https://github.com/Himanshu-2122/python-assessment
 
 cd python-assessment
 
